@@ -1,0 +1,14 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+backend/.venv/
+__pycache__/
+.pytest_cache/
+backend/eval_results.json
+
+# misc
+*.log
+.DS_Store
