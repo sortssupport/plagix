@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { ApiError, getReport, startAnalysis } from "@/lib/api";
+import { ApiError, getReport, hasRemoteApi, startAnalysis } from "@/lib/api";
 import { countWords } from "@/lib/highlight";
 import type { AnalysisReport, Checks, ExtractResponse } from "@/lib/types";
 
@@ -15,14 +15,12 @@ import { Turnstile } from "./Turnstile";
 
 const MAX_CHARS = 150_000;
 const MIN_WORDS = 20;
-const MAX_POLL_MS = 20 * 60 * 1000;
-
 const CHECK_LABELS: { key: keyof Checks; label: string; hint: string }[] = [
-  { key: "plagiarism", label: "Plagiarism", hint: "Web + academic search" },
-  { key: "ai_detection", label: "AI writing", hint: "GPTZero" },
-  { key: "duplicate", label: "Duplicates", hint: "Local" },
-  { key: "citations", label: "Citations", hint: "Local + Crossref" },
-  { key: "grammar", label: "Grammar", hint: "Local + LanguageTool" },
+  { key: "plagiarism", label: "Text similarity", hint: "Supplied references" },
+  { key: "ai_detection", label: "AI patterns", hint: "No authorship verdict" },
+  { key: "duplicate", label: "Duplicates", hint: "Within this text" },
+  { key: "citations", label: "Citations", hint: "Pattern checks" },
+  { key: "grammar", label: "Writing quality", hint: "Local heuristics" },
 ];
 
 type Phase = "edit" | "submitting" | "running" | "done";
@@ -45,45 +43,62 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
   const tooLong = text.length > MAX_CHARS;
   const tooShort = words < MIN_WORDS;
   const anyCheck = Object.values(checks).some(Boolean);
-  const needsTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+  const reset = useCallback(() => {
+    poll.current.cancelled = true;
+    clearTimeout(poll.current.timer);
+    setText("");
+    setDocName("Pasted text");
+    setDocNotes([]);
+    setChecks(defaultChecks);
+    setConsent(false);
+    setRefs([]);
+    setReport(null);
+    setError(null);
+    setToken(null);
+    setTurnstileReset((value) => value + 1);
+    setPhase("edit");
+  }, [defaultChecks]);
+
+  const onExtracted = useCallback((result: ExtractResponse) => {
+    setText(result.text);
+    setDocName(result.filename);
+    setDocNotes([...result.warnings]);
+  }, []);
 
   useEffect(() => {
-    const p = poll.current;
     return () => {
-      p.cancelled = true;
-      clearTimeout(p.timer);
+      poll.current.cancelled = true;
+      clearTimeout(poll.current.timer);
     };
   }, []);
 
   const pollReport = useCallback((jobId: string, startedAt: number) => {
-    const p = poll.current;
+    const current = poll.current;
     const tick = async () => {
-      if (p.cancelled) return;
+      if (current.cancelled) return;
       try {
-        const r = await getReport(jobId);
-        if (p.cancelled) return;
-        setReport(r);
-        if (r.completed) {
+        const result = await getReport(jobId);
+        if (current.cancelled) return;
+        setReport(result);
+        if (result.completed) {
           setPhase("done");
           return;
         }
-      } catch (e) {
-        if (e instanceof ApiError && e.status === 404) {
+      } catch (reason) {
+        if (reason instanceof ApiError && reason.status === 404) {
           setError("This analysis has expired or was deleted.");
           setPhase("done");
           return;
         }
-        // transient error: keep polling
       }
-      const elapsed = Date.now() - startedAt;
-      if (elapsed > MAX_POLL_MS) {
+      if (Date.now() - startedAt > 20 * 60 * 1000) {
         setError("Stopped waiting for results. Some providers did not respond in time.");
         setPhase("done");
         return;
       }
-      p.timer = setTimeout(tick, elapsed < 30_000 ? 1500 : 5000);
+      current.timer = setTimeout(tick, 3000);
     };
-    p.timer = setTimeout(tick, 800);
+    current.timer = setTimeout(tick, 800);
   }, []);
 
   async function submit() {
@@ -107,31 +122,15 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
     }
   }
 
-  function reset() {
-    poll.current.cancelled = true;
-    clearTimeout(poll.current.timer);
-    setReport(null);
-    setError(null);
-    setPhase("edit");
-  }
-
-  function onExtracted(r: ExtractResponse) {
-    setText(r.text);
-    setDocName(r.filename);
-    const notes = [...r.warnings];
-    if (r.needs_ocr && !r.ocr_available && !r.text) notes.push("No text could be extracted from this file.");
-    setDocNotes(notes);
-  }
-
   if (report && phase !== "edit") {
     return (
       <div className="space-y-6">
         {phase === "running" && (
           <Card>
             <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
-              <Spinner /> Analysing “{report.document.name}”
+              <Spinner /> Analyzing “{report.document.name}”
             </h2>
-            <AnalysisProgress statuses={report.statuses} passagesPending={report.plagiarism?.sources.some((s) => s.retrieval === "passages_pending")} />
+            <AnalysisProgress statuses={report.statuses} passagesPending={report.plagiarism?.sources.some((source) => source.retrieval === "passages_pending")} />
           </Card>
         )}
         {error && <Alert tone="danger">{error}</Alert>}
@@ -160,7 +159,7 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
         rows={12}
         placeholder="Paste or type at least 20 words…"
         className={cx(
-          "w-full resize-y rounded-lg border bg-bg p-4 text-[15px] leading-relaxed outline-none focus:border-brand focus:ring-2 focus:ring-brand/20",
+          "w-full min-w-0 resize-y rounded-lg border bg-bg p-4 text-base leading-relaxed outline-none focus:border-brand focus:ring-2 focus:ring-brand/20",
           tooLong ? "border-danger" : "border-border",
         )}
         aria-describedby="plagix-text-help"
@@ -184,7 +183,7 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
       )}
 
       <div className="mt-4">
-        <FileUploader onExtracted={onExtracted} disabled={disabled} />
+        <FileUploader key={turnstileReset} onExtracted={onExtracted} disabled={disabled} />
       </div>
 
       <fieldset className="mt-6">
@@ -211,7 +210,7 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
         </div>
       </fieldset>
 
-      {checks.duplicate && (
+      {(checks.duplicate || checks.plagiarism) && (
         <details className="mt-4 rounded-lg border border-border p-3" open={refs.length > 0}>
           <summary className="cursor-pointer text-sm font-semibold">
             Compare with your own reference texts <span className="font-normal text-muted">(optional, up to 5, runs locally)</span>
@@ -224,7 +223,7 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
                     value={r.title}
                     maxLength={200}
                     onChange={(e) => setRefs(refs.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))}
-                    className="flex-1 rounded-md border border-border bg-bg px-2 py-1.5 text-sm"
+                    className="min-w-0 flex-1 rounded-md border border-border bg-bg px-2 py-1.5 text-base"
                     aria-label={`Reference ${i + 1} title`}
                   />
                   <Button variant="ghost" type="button" onClick={() => setRefs(refs.filter((_, j) => j !== i))} aria-label={`Remove reference ${i + 1}`}>
@@ -235,7 +234,7 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
                   value={r.text}
                   rows={4}
                   onChange={(e) => setRefs(refs.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
-                  className="w-full rounded-md border border-border bg-bg p-2 text-sm"
+                  className="w-full min-w-0 rounded-md border border-border bg-bg p-2 text-base"
                   placeholder="Paste the reference text…"
                   aria-label={`Reference ${i + 1} text`}
                 />
@@ -250,13 +249,13 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
         </details>
       )}
 
-      <div className="mt-5">
+      {hasRemoteApi && <div className="mt-5">
         <PrivacyNotice checks={checks} consent={consent} onConsent={setConsent} />
-      </div>
+      </div>}
 
-      <div className="mt-4">
+      {hasRemoteApi && <div className="mt-4">
         <Turnstile onToken={setToken} resetKey={turnstileReset} />
-      </div>
+      </div>}
 
       {error && (
         <div className="mt-4">
@@ -270,7 +269,7 @@ export function Analyzer({ defaultChecks, headingId }: { defaultChecks: Checks; 
         <Button
           type="button"
           onClick={submit}
-          disabled={disabled || tooShort || tooLong || !anyCheck || (needsTurnstile && !token)}
+          disabled={disabled || tooShort || tooLong || !anyCheck || (hasRemoteApi && Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !token)}
           className="min-w-40 px-6 py-3 text-base"
         >
           {phase === "submitting" ? (

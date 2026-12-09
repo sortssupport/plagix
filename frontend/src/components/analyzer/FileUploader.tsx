@@ -8,7 +8,7 @@ import type { ExtractResponse } from "@/lib/types";
 import { Alert, cx } from "../ui";
 
 const MAX_BYTES = 10 * 1024 * 1024;
-const ACCEPT = ".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";
+const ACCEPT = ".txt,.md,.csv,.json,.html,.htm,.docx,text/plain,text/markdown,text/csv,application/json,text/html,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 export function FileUploader({ onExtracted, disabled }: { onExtracted: (r: ExtractResponse) => void; disabled?: boolean }) {
   const input = useRef<HTMLInputElement>(null);
@@ -19,16 +19,18 @@ export function FileUploader({ onExtracted, disabled }: { onExtracted: (r: Extra
   async function handle(file: File | undefined) {
     if (!file) return;
     setError(null);
-    // Quick client-side pre-checks; the server re-validates by file content.
+    // Validate locally before reading the file into browser memory.
     if (file.size === 0) return setError("The file is empty.");
     if (file.size > MAX_BYTES) return setError("The file is larger than 10 MB.");
-    if (!/\.(pdf|docx|txt)$/i.test(file.name)) return setError("Please upload a PDF, DOCX or TXT file.");
+    if (!/\.(txt|md|csv|json|html|htm|docx)$/i.test(file.name)) {
+      return setError("Please upload a TXT, Markdown, CSV, JSON, HTML or DOCX file.");
+    }
     setProgress(0);
     try {
       const r = await extractDocument(file, setProgress);
       onExtracted(r);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Upload failed.");
+      setError(e instanceof ApiError ? e.message : e instanceof Error ? e.message : "Could not read the file.");
     } finally {
       setProgress(null);
       if (input.current) input.current.value = "";
@@ -62,13 +64,13 @@ export function FileUploader({ onExtracted, disabled }: { onExtracted: (r: Extra
             type="button"
             disabled={disabled || busy}
             onClick={() => input.current?.click()}
-            className="font-semibold text-brand underline-offset-2 hover:underline disabled:opacity-50"
+            className="min-h-11 px-2 font-semibold text-brand underline-offset-2 hover:underline disabled:opacity-50"
           >
             Upload a document
           </button>{" "}
           <span className="text-muted">or drag and drop</span>
         </p>
-        <p className="text-xs text-muted">PDF, DOCX or TXT · up to 10 MB · files are never stored</p>
+        <p className="text-xs text-muted">TXT, MD, CSV, JSON, HTML or DOCX · up to 10 MB · read in this browser</p>
         <input
           ref={input}
           type="file"

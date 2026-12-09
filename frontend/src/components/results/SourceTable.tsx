@@ -32,7 +32,7 @@ export function SourceTable({ sources, text, highlights }: { sources: Source[]; 
   const [open, setOpen] = useState<string | null>(null);
   if (!sources.length) return <p className="text-sm text-muted">No matching sources were found.</p>;
   return (
-    <div className="overflow-x-auto">
+    <div className="max-w-full overflow-x-auto">
       <table className="w-full text-left text-sm" data-testid="source-table">
         <caption className="sr-only">Matching sources</caption>
         <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">

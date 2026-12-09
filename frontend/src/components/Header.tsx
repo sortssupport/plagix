@@ -33,7 +33,7 @@ export function Header() {
           <ThemeToggle />
           {/* Mobile menu: <details> works without JavaScript */}
           <details className="relative md:hidden">
-            <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-surface-2" aria-label="Open menu">
+            <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-surface-2" aria-label="Open menu">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M4 6h16M4 12h16M4 18h16" />
               </svg>

@@ -1,7 +1,11 @@
 import { InfoPage, infoMetadata } from "@/components/InfoPage";
 import { SITE } from "@/lib/site";
 
-export const metadata = infoMetadata("/contact", "Contact", "How to contact the PLAGIX Plagiarism & AI Detector team.");
+export const metadata = infoMetadata(
+  "/contact",
+  "Contact the PLAGIX Team About Private Text Checks",
+  "Find contact information for questions about PLAGIX, feedback about browser-based text analysis, or queries about an optional remote API now.",
+);
 
 export default function Page() {
   return (
@@ -11,7 +15,7 @@ export default function Page() {
           Questions, feedback or data requests: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
       ) : (
-        <p>Contact details for the PLAGIX team will be published here.</p>
+        <p>Contact details are not configured for this deployment. Check back later for a verified PLAGIX support address.</p>
       )}
       <h2>Reporting a problem with a result</h2>
       <p>

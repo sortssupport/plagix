@@ -3,9 +3,9 @@ import type { Checks } from "./types";
 export const SITE = {
   name: "PLAGIX Plagiarism & AI Detector",
   shortName: "PLAGIX",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://plagix.sortstoolstack.in").replace(/\/$/, ""),
   description:
-    "Check text and documents for web plagiarism, AI-like writing patterns, duplicate content, grammar and citations, with clear explanations of what every score means.",
+    "Compare text with your own references, find repeated passages, and review writing and citation patterns privately in your browser. No web search or AI verdict.",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   // Static date for sitemap lastModified (avoids non-deterministic render-time dates).
   contentUpdated: "2026-12-09",
@@ -35,26 +35,26 @@ const ALL: Checks = { plagiarism: true, ai_detection: true, duplicate: true, gra
 export const TOOL_PAGES: ToolPage[] = [
   {
     slug: "plagiarism-checker",
-    title: "Plagiarism Checker — Compare Text Against Web Sources",
+    title: "Plagiarism Checker: Local Text Comparison",
     h1: "Plagiarism Checker",
     navLabel: "Plagiarism Checker",
     description:
-      "Check text for passages that match web sources. See matched words, source URLs and highlighted passages, and learn what the similarity score measures.",
+      "Compare your writing with references you provide using passage overlap, shingles and cosine similarity. Review highlighted matches privately in your browser.",
     intro:
-      "Search the web (Tavily) and academic records (OpenAlex) with distinctive sentences from your text, then compare your text passage by passage with every page and abstract found. Results list each matching source with its real URL or DOI, the matched words and the matching text side by side.",
+      "Compare your text with passages you supply. The browser reports shared words, shingle containment, cosine similarity and highlighted sentence overlap; it does not search online sources.",
     checks: { ...ALL, ai_detection: false, citations: false },
     sections: [
       {
         heading: "What the similarity score measures",
         body: [
-          "The external similarity percentage is the provider's aggregated score: the share of your document's words that match any scanned source, combining identical text, minor changes and related meaning. A word that matches several sources is counted once.",
-          "A high score is not proof of plagiarism. Properly quoted and cited material, common phrases and your own previously published work can all match legitimately. Review every highlighted passage in context.",
+          "Local similarity uses five-word shingles, sentence-level token overlap and TF-IDF cosine similarity against the reference texts you enter. It does not represent a search of the web or academic databases.",
+          "A high similarity score is not proof of plagiarism. Properly quoted and cited material, common phrases and your own earlier writing can match legitimately. Review passages in context.",
         ],
       },
       {
         heading: "What it does not cover",
         body: [
-          "Coverage depends on what the provider can access. Paywalled journals, private repositories and content not indexed by the provider cannot be matched. Academic-database coverage is shown only when the provider subscription includes it.",
+          "No external source collection is queried. Results are limited to the reference passages you add and cannot establish originality against material you did not provide.",
         ],
       },
     ],
@@ -71,20 +71,20 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "ai-content-detector",
-    title: "AI Content Detector — AI Writing Likelihood with Clear Limits",
+    title: "AI Content Checker: Clear Limits, No Verdict",
     h1: "AI Content Detector",
     navLabel: "AI Content Detector",
     description:
-      "Estimate whether text shows AI-like, human-like or mixed writing patterns, using the GPTZero API. Results show the provider's probabilities and confidence, not a verdict.",
+      "Review writing patterns without an AI probability or authorship verdict. Analysis runs in your browser and explains why automated detectors can be wrong.",
     intro:
-      "Our AI detector sends your text to GPTZero and shows exactly what the provider returns: its predicted class (human, AI or mixed), class probabilities and confidence level, with sentence highlights when available.",
+      "This page does not run an AI-authorship model. It explains the limits of automated detection and offers local writing signals without claiming to identify who wrote text.",
     checks: { plagiarism: false, ai_detection: true, duplicate: false, grammar: false, citations: false },
     sections: [
       {
         heading: "How to read the result",
         body: [
-          "We map the provider's predicted class to one of four plain-language categories: AI-like patterns detected, human-like patterns detected, mixed writing patterns, or inconclusive when no usable classification was returned.",
-          "The probabilities are the provider's estimates. We do not adjust, re-weight or invent them.",
+          "PLAGIX does not provide an AI-generated probability or classify text as human or AI. Local style signals cannot reliably establish authorship.",
+          "Do not use writing patterns as evidence for academic, employment or disciplinary decisions.",
         ],
       },
       {
@@ -108,26 +108,26 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "duplicate-content-checker",
-    title: "Duplicate Content Checker — Compare Texts and Find Repeats",
+    title: "Duplicate Text Checker: Compare Local References",
     h1: "Duplicate Content Checker",
     navLabel: "Duplicate Content",
     description:
-      "Find repeated sentences inside a document and compare it with up to five texts you supply, with exact passage matching and near-duplicate detection. Runs locally.",
+      "Find repeated sentences and compare your document with up to five references using local shingle overlap, cosine similarity and highlighted passages.",
     intro:
-      "This checker runs on our own servers and never contacts third parties. It finds sentences that repeat within your document, and, if you paste reference texts, the passages your document shares with them.",
+      "This checker runs in your browser. It finds repeated sentences and compares your document with up to five reference texts that you provide.",
     checks: { plagiarism: false, ai_detection: false, duplicate: true, grammar: false, citations: false },
     sections: [
       {
         heading: "How matching works",
         body: [
-          "Exact matches are runs of at least eight consecutive words that appear in both texts, compared case- and punctuation-insensitively. Near-duplicates are sentences whose TF-IDF cosine similarity is 0.80 or higher, which catches light rewording.",
-          "We also report winnowing fingerprint overlap and whole-document cosine similarity for each reference text, so you can see how closely the two texts relate overall.",
+          "The tool compares word shingles and sentence token overlap, with TF-IDF cosine similarity as a second view. Similarity thresholds are heuristic and can miss paraphrases or flag common wording.",
+          "Highlighted passages show shared or strongly overlapping sentences. Treat matches as prompts for review, not conclusions about intent.",
         ],
       },
       {
         heading: "Local, not internet-wide",
         body: [
-          "This tool compares only the texts you provide. It is not an internet plagiarism check. Use the Plagiarism Checker for that.",
+          "This tool compares only the current document and text references you provide. It is not an internet plagiarism check.",
         ],
       },
     ],
@@ -140,20 +140,20 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "essay-checker",
-    title: "Essay Checker — Plagiarism, AI Patterns and Citations",
+    title: "Essay Checker: Similarity, Writing and Citations",
     h1: "Essay Checker",
     navLabel: "Essay Checker",
     description:
-      "Review an essay before you submit it: web-source matches, AI-like writing patterns, repeated sentences and basic citation checks in one report.",
+      "Review essay similarity to supplied references, repeated passages, readability and citation patterns in one private browser-based report, with clear limits.",
     intro:
-      "Paste your essay or upload a DOCX or PDF to get one combined report: web-source similarity, an AI-writing estimate, internal repetition and a check that in-text citations match your reference list.",
+      "Paste an essay or read a DOCX locally to review reference similarity, repeated sentences, readability signals and basic citation patterns. No internet scan or AI verdict is run.",
     checks: ALL,
     sections: [
       {
         heading: "Before you submit",
         body: [
-          "Use highlighted matches to confirm that every borrowed idea or quotation is cited. If a passage matches a source you used, add quotation marks or rewrite it in your own words with a citation.",
-          "Citation checks look for in-text citations without a matching reference entry, and for references you never cited, in APA, MLA or Chicago author-date style.",
+          "Review highlighted matches against your supplied references and confirm borrowed ideas and quotations have appropriate citations.",
+          "Citation checks use common patterns to spot possible gaps. They do not prove that a reference exists or that formatting is correct.",
         ],
       },
     ],
@@ -166,26 +166,26 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "research-paper-checker",
-    title: "Research Paper Checker — Similarity and Reference Verification",
+    title: "Research Paper Checker: Local Reference Review",
     h1: "Research Paper Checker",
     navLabel: "Research Paper Checker",
     description:
-      "Check a research paper for web-source similarity and verify DOIs in its reference list against Crossref metadata.",
+      "Review a paper against references you provide and inspect citation patterns locally. DOI strings may be detected, but are not resolved or verified.",
     intro:
-      "Built for long-form academic writing: similarity against web sources, detection of DOIs with verification against Crossref records, and basic reference-list formatting checks.",
+      "Use local comparison and citation-pattern indicators to review a research paper. The tool does not search academic databases or resolve DOI metadata.",
     checks: { ...ALL, ai_detection: false },
     sections: [
       {
         heading: "DOI verification",
         body: [
-          "Each DOI found in your text is looked up in Crossref. We report whether it resolves and whether the registered authors and year appear in your reference entry, which catches typos and mismatched references.",
-          "Crossref and other metadata services help verify references. They are not plagiarism databases.",
+          "DOI strings can be detected in your text, but no Crossref request is made and no DOI existence or metadata verification is provided.",
+          "Confirm reference details with a trusted catalog or publisher record.",
         ],
       },
       {
         heading: "Academic coverage",
         body: [
-          "Similarity against subscription-only academic databases is available only where the plagiarism provider's plan includes it. The report states clearly when academic coverage was not part of the scan.",
+          "The tool compares only the supplied texts. It does not access subscription journals, repositories or academic databases.",
         ],
       },
     ],
@@ -198,25 +198,25 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "pdf-plagiarism-checker",
-    title: "PDF Plagiarism Checker — Upload a PDF and Check It",
+    title: "PDF Text Checker: Paste Extracted Text Privately",
     h1: "PDF Plagiarism Checker",
     navLabel: "PDF Checker",
     description:
-      "Upload a PDF to extract its text and check it for web plagiarism, AI-like writing and duplicate content. Scanned PDFs are detected and flagged.",
+      "PDF upload is not available in local mode. Copy text from a PDF into the analyzer to compare it with supplied references and review local writing signals.",
     intro:
-      "Upload a text-based PDF up to 10 MB. We extract its text in memory, never run embedded scripts, and show you the extracted text before anything is analysed.",
+      "PDF decoding is not included in this browser-only build. Copy selectable text from your PDF and paste it into the analyzer; no PDF file is uploaded.",
     checks: { ...ALL, citations: false },
     sections: [
       {
         heading: "Scanned PDFs",
         body: [
-          "If a PDF contains images of pages rather than text, there is nothing to extract. We detect this and tell you. Text recognition (OCR) is not available yet, so run OCR yourself or upload the original document.",
+          "Scanned PDF pages are images and need OCR before they can be checked. Run OCR on your device, then paste the extracted text.",
         ],
       },
       {
         heading: "Security",
         body: [
-          "Files are identified by their content, not their extension. Password-protected or damaged PDFs are rejected with a clear message, and the uploaded file itself is never stored.",
+          "The app does not open or upload PDFs. Use your PDF viewer to copy text, then review the extracted text before analysis.",
         ],
       },
     ],
@@ -229,19 +229,19 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "docx-plagiarism-checker",
-    title: "DOCX Plagiarism Checker — Check Word Documents",
+    title: "DOCX Text Checker: Private Browser Analysis",
     h1: "DOCX Plagiarism Checker",
     navLabel: "DOCX Checker",
     description:
-      "Upload a Word (.docx) document to check it for web plagiarism and AI-like writing patterns. Macros are ignored and never executed.",
+      "Read DOCX text locally in your browser, then compare with supplied references and review writing signals privately without uploading the document.",
     intro:
-      "Upload a .docx file up to 10 MB. We read only the document's text, ignore and report any macros, and never modify your file.",
+      "Choose a .docx file up to 10 MB. Its document body XML is read in this browser; the file is not sent to a server and macros are not executed.",
     checks: { ...ALL, citations: false },
     sections: [
       {
         heading: "What gets extracted",
         body: [
-          "The main body text, including line breaks and tabs. Headers, footers, comments and tracked-change history are not included. Legacy .doc files are not supported: save them as .docx or PDF first.",
+          "The reader extracts paragraphs and text runs from the main body. Headers, footers, comments and tracked-change interpretation may be omitted. Legacy .doc is unsupported.",
         ],
       },
     ],
@@ -254,13 +254,13 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "grammar-checker",
-    title: "Grammar Checker — Spelling, Grammar and Readability",
+    title: "Writing Checker: Grammar Signals and Readability",
     h1: "Grammar Checker",
     navLabel: "Grammar Checker",
     description:
-      "Check spelling and grammar with LanguageTool, plus local readability scores, long-sentence warnings and repeated-word detection.",
+      "Review approximate readability, long sentences, repeated words, passive constructions and quotation hygiene using local heuristics in your browser.",
     intro:
-      "Spelling and grammar suggestions come from LanguageTool when it is configured and you consent. Readability scores, long-sentence and repeated-word checks always run locally.",
+      "Writing checks run locally and flag repeated words, possible passive voice, long sentences, quote balance and readability estimates. They are not full proofreading.",
     checks: { plagiarism: false, ai_detection: false, duplicate: false, grammar: true, citations: false },
     sections: [
       {
@@ -279,13 +279,13 @@ export const TOOL_PAGES: ToolPage[] = [
   },
   {
     slug: "citation-checker",
-    title: "Citation Checker — APA, MLA and Chicago Basics, DOI Lookup",
+    title: "Citation Checker: Local Reference Pattern Review",
     h1: "Citation Checker",
     navLabel: "Citation Checker",
     description:
-      "Find in-text citations without references, uncited references, and DOIs that do not resolve. Basic APA, MLA and Chicago author-date checks.",
+      "Inspect citation patterns, reference headings and DOI strings locally. No DOI lookup is performed; results are heuristic and need manual verification.",
     intro:
-      "Paste a document with a References, Bibliography or Works Cited section. We detect the likely citation style, cross-check in-text citations against your entries, and verify DOIs with Crossref.",
+      "Paste a document with a References, Bibliography or Works Cited section. The browser checks basic citation patterns and possible missing references without contacting Crossref.",
     checks: { plagiarism: false, ai_detection: false, duplicate: false, grammar: false, citations: true },
     sections: [
       {
@@ -304,6 +304,67 @@ export const TOOL_PAGES: ToolPage[] = [
     ],
   },
 ];
+
+const LOCAL_FAQ: Record<string, FaqItem[]> = {
+  "plagiarism-checker": [
+    { q: "Does this search the public web?", a: "No. Browser-only mode compares your text with reference passages you add. It does not search the web or academic databases." },
+    { q: "How is similarity calculated?", a: "Five-word shingles, sentence overlap and TF-IDF cosine similarity provide complementary comparisons. Short inputs use smaller shingles." },
+    { q: "Does a match prove plagiarism?", a: "No. Similar wording can be quoted, common, or independently written. Review every highlighted passage and cite sources appropriately." },
+    { q: "Is my text uploaded?", a: "No. Local mode keeps analysis in this browser. An operator-configured remote API is optional and may process text under its own policy." },
+  ],
+  "ai-content-detector": [
+    { q: "Can this prove text was written by AI?", a: "No. The local browser mode does not run an AI-authorship model or provide an AI probability." },
+    { q: "What does the AI patterns check do?", a: "It displays an explicit no-verdict notice rather than inferring authorship from unreliable writing patterns." },
+    { q: "Is the text sent to an AI service?", a: "Not in local mode. Text is analyzed in your browser and is not sent to an AI detection provider." },
+    { q: "Can I rely on AI detection for discipline?", a: "No. Automated writing estimates can be wrong and should never be the sole basis for academic or employment decisions." },
+  ],
+  "duplicate-content-checker": [
+    { q: "What is compared?", a: "The checker finds repeated or strongly overlapping sentences in your document and compares it with up to five references you provide." },
+    { q: "Does it search the internet?", a: "No. It compares only the current document and reference texts entered by you." },
+    { q: "How are near-duplicates identified?", a: "Sentence token overlap and five-word shingles identify exact and similar passages. These are heuristic signals, not a judgment of intent." },
+    { q: "Is my document stored?", a: "No. In local browser mode the text remains in the current page and is not uploaded or saved by PLAGIX." },
+  ],
+  "essay-checker": [
+    { q: "What checks are included?", a: "The report combines local reference comparison, repeated-sentence detection, writing-quality heuristics and citation-pattern checks." },
+    { q: "Does it search online sources?", a: "No. Browser-only analysis compares only with references that you provide; it does not search the web." },
+    { q: "Does it determine AI authorship?", a: "No. It does not make an AI-authorship determination or assign a probability." },
+    { q: "Is my essay uploaded or retained?", a: "No. Local mode processes text in your browser. Avoid enabling a remote API unless you have reviewed its operator privacy policy." },
+  ],
+  "research-paper-checker": [
+    { q: "Does this search academic databases?", a: "No. Local mode checks only references you supply and does not query academic databases." },
+    { q: "Are DOIs verified against Crossref?", a: "No. DOI strings can be identified locally, but resolution and metadata verification require an external service and are not performed." },
+    { q: "What citation styles are supported?", a: "Basic citation and reference patterns are noted as heuristic checks; they do not replace a style guide or reference manager." },
+    { q: "Is my research uploaded?", a: "No. The browser-only analyzer processes your text locally without sending it to a provider." },
+  ],
+  "pdf-plagiarism-checker": [
+    { q: "Can I upload a PDF?", a: "PDF extraction is not available in this browser-only build. Copy text from the PDF and paste it into the analyzer." },
+    { q: "Does the tool support scanned PDFs?", a: "No. Scanned PDFs require OCR, which is not included in this local browser mode." },
+    { q: "What happens to my PDF?", a: "No PDF is uploaded. The app currently accepts local text formats and DOCX only." },
+    { q: "How can I compare PDF text?", a: "Extract or copy the text on your device, paste it into the analyzer, and optionally add reference passages for comparison." },
+  ],
+  "docx-plagiarism-checker": [
+    { q: "How is DOCX text extracted?", a: "The document body XML is read and parsed in your browser using a lightweight ZIP reader. The file is not uploaded." },
+    { q: "Are macros executed?", a: "No. DOCX is treated as data; document macros and embedded scripts are not executed." },
+    { q: "Which content is extracted?", a: "The current extractor reads body paragraphs and text runs. Headers, footers, comments and tracked-change interpretation may be omitted." },
+    { q: "Can I use a legacy .doc file?", a: "No. Save the document as .docx or copy its text into the analyzer." },
+  ],
+  "grammar-checker": [
+    { q: "Does this use LanguageTool?", a: "No. Local mode uses basic heuristics and readability formulas; it does not contact LanguageTool." },
+    { q: "Which writing signals are checked?", a: "Repeated words, possible passive constructions, long sentences, quote balance and approximate readability are flagged." },
+    { q: "Are results definitive grammar corrections?", a: "No. They are simple indicators that may miss errors or flag valid writing. Review suggestions in context." },
+    { q: "Is my text sent to a service?", a: "No. Browser-only writing checks run locally and do not require a key or third-party account." },
+  ],
+  "citation-checker": [
+    { q: "Does this verify citations with Crossref?", a: "No. It detects basic citation patterns and DOI strings locally but does not contact Crossref or verify DOI records." },
+    { q: "What does the check look for?", a: "It detects a references heading, common author-year or numeric citation patterns, and likely uncited entries." },
+    { q: "Which citation styles are supported?", a: "Basic APA-like, MLA-like and Chicago-like patterns may be recognized; this is not full style validation." },
+    { q: "Can it confirm a source exists?", a: "No. A DOI or reference string is not independently verified. Check source metadata with a trusted catalog." },
+  ],
+};
+
+for (const tool of TOOL_PAGES) {
+  tool.faq = LOCAL_FAQ[tool.slug] ?? [];
+}
 
 export const INFO_PAGES = [
   { path: "/about", label: "About" },
@@ -325,11 +386,11 @@ export const PRIMARY_NAV = [
 export const GENERAL_FAQ: FaqItem[] = [
   {
     q: "Which services process my text?",
-    a: "Duplicate detection, reference comparison, readability and citation pattern checks run on PLAGIX servers. Only if you give consent for an analysis, sentence samples are sent to Tavily and OpenAlex (plagiarism search), and your text to GPTZero (AI detection) and, when configured, LanguageTool (grammar). DOIs, not your text, are sent to Crossref.",
+    a: "By default, supported file extraction, reference comparison, readability and citation pattern checks run in your browser. They do not contact external providers. A separately configured remote API may have different data practices.",
   },
   {
     q: "Do you store my documents?",
-    a: "No. Uploaded files are processed in memory and never saved. Extracted text and results are kept in server memory for up to one hour so you can view and download your report, and you can delete them sooner. Third-party providers handle data under their own terms.",
+    a: "In browser-only mode, text and supported files are processed in the current page and are not uploaded or saved by PLAGIX. Browser memory is released when you leave or reset the page.",
   },
   {
     q: "Is a high similarity score proof of plagiarism?",
@@ -337,14 +398,14 @@ export const GENERAL_FAQ: FaqItem[] = [
   },
   {
     q: "How accurate is the AI detector?",
-    a: "No AI detector is fully accurate. Results are probabilistic estimates from the provider, can be wrong in both directions, and are not proof of authorship.",
+    a: "Local mode does not run an AI-authorship detector or provide a probability. Writing patterns cannot reliably prove who wrote a text.",
   },
   {
     q: "What happens if a provider is unavailable?",
-    a: "You see that module marked as unavailable, failed or timed out, and the other results still appear. We never substitute an estimated or placeholder score.",
+    a: "The default local report does not call external providers. If an operator configures a remote API, its availability and privacy practices are separate from local mode.",
   },
   {
     q: "Which file formats can I upload?",
-    a: "PDF (text-based), DOCX and plain-text files up to 10 MB. Scanned PDFs are detected, but text recognition (OCR) is not available yet.",
+    a: "TXT, Markdown, CSV, JSON, HTML and DOCX files up to 10 MB. PDF files are not decoded; copy their text from a local PDF viewer.",
   },
 ];

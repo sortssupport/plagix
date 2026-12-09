@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { ApiError, getGroqStatus, groqAssist } from "@/lib/api";
+import { ApiError, getGroqStatus, groqAssist, hasRemoteApi } from "@/lib/api";
 import type { AnalysisReport, AssistedText, AssistFeature, GroqStatus } from "@/lib/types";
 
 import { Alert, Badge, Button, Card, Spinner } from "../ui";
@@ -26,6 +26,7 @@ export function AssistPanel({ report }: { report: AnalysisReport }) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!hasRemoteApi) return;
     let cancelled = false;
     getGroqStatus()
       .then((s) => !cancelled && setStatus(s))
@@ -34,6 +35,8 @@ export function AssistPanel({ report }: { report: AnalysisReport }) {
       cancelled = true;
     };
   }, []);
+
+  if (!hasRemoteApi) return null;
 
   async function run(feature: AssistFeature) {
     setError(null);

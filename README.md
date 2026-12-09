@@ -1,48 +1,42 @@
-# PLAGIX Plagiarism & AI Detector
+# PLAGIX Private Text Checker
 
-Plagiarism detection (Copyleaks), AI-writing detection (GPTZero), local duplicate and reference comparison, grammar checks (LanguageTool), citation checks (Crossref) and PDF reports.
+PLAGIX statically exports a browser-based text comparison and writing-checking app. Supported documents are read locally; text is compared only with references supplied by the user. It does not claim internet-wide plagiarism coverage or provide an AI-authorship verdict.
 
-The tool never fabricates results. A check that is not configured, not consented to, failed or timed out is reported as such, without a score.
+The frontend is configured for a 100% static export and can be deployed to Cloudflare Pages without a server-side runtime. The legacy FastAPI backend remains in the repository but is not required by the default frontend.
 
 ```
-backend/    FastAPI (Python 3.12): providers, engines, orchestrator, reports
-frontend/   Next.js 16 App Router + Tailwind: UI, SEO pages, same-origin API proxy
+backend/    FastAPI (Python 3.12): optional/legacy API implementation
+frontend/   Next.js 16 App Router + Tailwind: browser-only UI and static export
 *.md        audit, plan, provider integration notes, progress checklist
 ```
 
 ## Run locally
 
 ```bash
-# Backend
-cd backend
-python -m venv .venv && .venv/Scripts/activate      # Linux/macOS: source .venv/bin/activate
-pip install -r requirements-dev.txt
-cp .env.example .env                                 # all keys optional
-uvicorn app.main:app --port 8000
-
-# Frontend (second terminal)
+# Node.js 22.23.4 (see .node-version)
 cd frontend
-npm install
-cp .env.example .env.local
+npm ci
 npm run dev                                          # http://localhost:3000
 ```
 
-Without provider keys, the local checks work: duplicates, reference comparison, readability and citation patterns. External checks show "Unavailable".
-
-**Copyleaks** delivers results only through webhooks, so the backend needs a public HTTPS URL (`PUBLIC_BASE_URL`). For local development, use a tunnel, for example `cloudflared tunnel --url http://localhost:8000`. Use `COPYLEAKS_SANDBOX=true` while testing.
+The default analyzer runs in local browser mode. It supports text, Markdown, CSV, JSON, HTML and DOCX files; PDF text can be copied into the editor. Set `NEXT_PUBLIC_API_BASE_URL` only when intentionally connecting a compatible remote API.
 
 ## Tests
 
 ```bash
-cd backend && .venv/Scripts/python -m pytest          # unit + integration (mocked providers) + security
-cd frontend && npm test                               # Vitest
-cd frontend && npm run build && npm run test:e2e      # Playwright: real backend, no mocks
+cd frontend
+npm run typecheck
+npm run lint
+npm test
+# PowerShell
+$env:NEXT_PUBLIC_SITE_URL = "https://plagix.sortstoolstack.in"
+npm run build
 ```
 
 ## Deploy
 
-- **Backend:** `backend/Dockerfile`. Run **one worker**: the MVP job store is in memory. Serve it over HTTPS. Set `ENVIRONMENT=production`, `INTERNAL_API_KEY`, `PUBLIC_BASE_URL`, `CORS_ORIGINS`, and `FORWARDED_ALLOW_IPS` set to the proxy's IP.
-- **Frontend:** any Next.js host. Set `BACKEND_URL`, `INTERNAL_API_KEY` (same value as the backend) and `NEXT_PUBLIC_SITE_URL`.
-- Health: `GET /api/health`. Provider configuration: `GET /api/health/providers?deep=true` with `X-API-Key`. Usage counters: `GET /api/admin/usage`.
+- **Cloudflare Pages:** build from `frontend/` using `npm run build`; publish `frontend/out`. Configure `NEXT_PUBLIC_SITE_URL=https://plagix.sortstoolstack.in`.
+- **Security and SEO:** Cloudflare applies `frontend/public/_headers` and serves the exported `robots.txt`, `sitemap.xml`, and `404.html`.
+- **Ads:** AdSense stays disabled unless both a publisher ID and numeric ad-slot ID are configured. Add the real publisher record to `frontend/public/ads.txt` after approval.
 
 See [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) for what is verified and what is still pending.

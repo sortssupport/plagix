@@ -69,19 +69,19 @@ export function ResultsDashboard({ report: r, running, onReset }: { report: Anal
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-brand">Analysis report</p>
             <h2 className="mt-1 text-xl font-bold break-all">{r.document.name}</h2>
-            <p className="mt-1 text-xs text-muted">
-              Analysed {new Date(r.created_at).toLocaleString()} · available until {new Date(r.expires_at).toLocaleTimeString()}
-            </p>
+            <p className="mt-1 text-xs text-muted">Analyzed locally · {new Date(r.created_at).toLocaleString()}</p>
           </div>
           <div className="no-print flex flex-wrap gap-2">
-            <a
-              href={reportPdfUrl(r.job_id)}
-              className="inline-flex min-h-10 items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong dark:text-[#0b0e17]"
-              aria-disabled={running}
-              download
-            >
-              Download PDF
-            </a>
+            {reportPdfUrl(r.job_id) && (
+              <a
+                href={reportPdfUrl(r.job_id) ?? undefined}
+                className="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong dark:text-[#0b0e17]"
+                aria-disabled={running}
+                download
+              >
+                Download PDF
+              </a>
+            )}
             <Button variant="secondary" onClick={() => window.print()}>
               Print
             </Button>
@@ -116,7 +116,7 @@ export function ResultsDashboard({ report: r, running, onReset }: { report: Anal
       )}
 
       {/* ---------------- Overview: separate metrics, never combined */}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {p && (
           <Card>
             <h3 className="mb-4 font-semibold">External similarity</h3>

@@ -19,6 +19,7 @@ export function toolMetadata(slug: string): Metadata {
     description: t.description,
     alternates: { canonical: `/${t.slug}` },
     openGraph: { title: t.title, description: t.description, url: `/${t.slug}`, siteName: SITE.name, type: "website" },
+    twitter: { card: "summary_large_image", title: t.title, description: t.description },
   };
 }
 

@@ -66,6 +66,7 @@
 
 html {
   color-scheme: light;
+  overflow-x: clip;
 }
 html.dark {
   color-scheme: dark;
@@ -74,6 +75,20 @@ html.dark {
 body {
   background: var(--bg);
   color: var(--text);
+  min-width: 0;
+  overflow-x: clip;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+pre,
+code,
+table {
+  max-width: 100%;
 }
 
 :focus-visible {

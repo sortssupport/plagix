@@ -104,7 +104,7 @@ export function HighlightedText({ report }: { report: AnalysisReport }) {
                   else next.delete(l.id);
                   setHidden(next);
                 }}
-                className={cx("flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium", on ? "border-brand" : "border-border opacity-60")}
+                className={cx("flex min-h-11 items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium", on ? "border-brand" : "border-border opacity-60")}
               >
                 <span className={cx("inline-block h-3 w-3 rounded-sm", l.swatch)} aria-hidden="true" />
                 {l.label} ({l.marks.length})
@@ -115,7 +115,7 @@ export function HighlightedText({ report }: { report: AnalysisReport }) {
       ) : (
         <p className="mb-3 text-sm text-muted">No passages to highlight from the completed checks.</p>
       )}
-      <div data-testid="highlighted-text" className="max-h-[32rem] overflow-y-auto whitespace-pre-wrap rounded-lg border border-border bg-bg p-4 text-[15px] leading-7 print:max-h-none">
+      <div data-testid="highlighted-text" className="max-h-[32rem] min-w-0 overflow-x-auto overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-bg p-4 text-base leading-7 print:max-h-none">
         {segments.map((s) => {
           const kind = primaryKind(s.marks);
           if (!kind) return <span key={s.start}>{s.text}</span>;

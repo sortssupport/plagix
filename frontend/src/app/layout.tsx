@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/Footer";
+import { AdSenseScript } from "@/components/AdSlot";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/seo";
 import { THEME_SCRIPT } from "@/components/ThemeToggle";
@@ -14,7 +16,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} — Plagiarism, AI Writing & Citation Checks`, template: `%s | PLAGIX` },
+  title: { default: "Private Online Text Checker and Writing Tools | PLAGIX", template: "%s | PLAGIX" },
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: "/" },
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
@@ -38,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <Header />
+        <AdSenseScript />
         <main id="main" className="flex-1">
           {children}
         </main>

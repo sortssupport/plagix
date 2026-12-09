@@ -11,10 +11,10 @@ import { GENERAL_FAQ } from "@/lib/site";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const STEPS = [
-  { t: "Add your text", d: "Paste text or upload a PDF, DOCX or TXT file. Check the extracted text before you analyse it." },
-  { t: "Choose checks and consent", d: "Pick the checks you need. External providers receive your text only if you tick the consent box." },
-  { t: "Checks run in parallel", d: "Plagiarism, AI detection and local checks run independently. One failing does not block the others." },
-  { t: "Review and download", d: "Inspect highlighted passages and sources, then download a PDF report or copy a summary." },
+  { t: "Add your text", d: "Paste text or read a TXT, Markdown, CSV, JSON, HTML or DOCX file locally in your browser." },
+  { t: "Choose checks", d: "Select local reference comparison, writing quality, citation patterns and duplicate checks." },
+  { t: "Checks run privately", d: "Your browser compares passages, measures writing signals and assembles the report without an API." },
+  { t: "Review your report", d: "Inspect highlighted passages, limitations and indicators, then print or copy a summary." },
 ];
 
 export default function Home() {
@@ -27,8 +27,8 @@ export default function Home() {
               Check for plagiarism and AI writing, <span className="text-brand">with results you can trust</span>
             </h1>
             <p className="mt-4 text-base text-muted sm:text-lg">
-              PLAGIX scans your text against web sources, estimates AI-writing patterns, finds duplicates and checks citations. Every
-              score says what it measures, and checks that did not run are clearly marked, never filled with estimates.
+              PLAGIX compares your text with references you provide, finds duplicates and checks writing and citation patterns locally.
+              No web search or AI-authorship verdict is presented.
             </p>
           </div>
           <div className="mx-auto max-w-4xl">
@@ -38,32 +38,31 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <SectionHeading eyebrow="Features" title="One analysis, clearly separated results" intro="Similarity and AI-writing estimates measure different things, so we never combine them into a single score." />
+        <SectionHeading eyebrow="Features" title="Private checks, clearly explained" intro="Each local check describes what it measures and what it cannot establish. No external sources or AI authorship verdicts are implied." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <FeatureCard icon={ICONS.globe} title="Web plagiarism">
-            Searches the web (Tavily) and academic records (OpenAlex), then compares your text passage by passage. Every match
-            shows the real source link and the matching text side by side.
+          <FeatureCard icon={ICONS.globe} title="Reference comparison">
+            Compare your document with up to five texts you supply. Similarity and highlighted passages are limited to those references.
           </FeatureCard>
-          <FeatureCard icon={ICONS.spark} title="AI-writing estimate">
-            The GPTZero class probabilities and confidence level, shown as returned, with limitations stated alongside.
+          <FeatureCard icon={ICONS.spark} title="AI detection limits">
+            No AI authorship model or probability is provided. Writing patterns cannot prove who wrote a document.
           </FeatureCard>
           <FeatureCard icon={ICONS.copy} title="Duplicates and references">
             Local detection of repeated sentences, plus comparison with up to five texts you supply.
           </FeatureCard>
           <FeatureCard icon={ICONS.quote} title="Citation checks">
-            Finds citations missing from your reference list, uncited references and DOIs that do not resolve in Crossref.
+            Flags possible citation gaps and DOI strings locally; it does not resolve or verify sources.
           </FeatureCard>
-          <FeatureCard icon={ICONS.file} title="PDF, DOCX and TXT">
-            Text is extracted in memory and checked by file content, not extension. Macros and scripts never run.
+          <FeatureCard icon={ICONS.file} title="Private file reading">
+            Read TXT, MD, CSV, JSON, HTML and DOCX in your browser. Macros and scripts never run.
           </FeatureCard>
           <FeatureCard icon={ICONS.pen} title="Writing feedback">
-            Readability scores, long sentences and repeated words, plus LanguageTool grammar checks when enabled.
+            Approximate readability, long sentences, repeated words, possible passive voice and quotation checks.
           </FeatureCard>
           <FeatureCard icon={ICONS.report} title="Downloadable reports">
-            A PDF report with sources, passages, provider status, methodology and limitations. Print or copy a summary.
+            Print a report or copy its summary. The report explains method and limitations without claiming online coverage.
           </FeatureCard>
           <FeatureCard icon={ICONS.shield} title="Privacy by default">
-            No accounts, and no stored documents. Results expire within an hour, and you can delete them sooner.
+            Text is not uploaded in local mode. Reset or leave the page to clear the current analysis from application state.
           </FeatureCard>
         </div>
       </section>
@@ -89,18 +88,19 @@ export default function Home() {
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Supported formats</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><strong>PDF</strong> <span className="text-muted">— text-based PDFs up to 10 MB. Scanned (image-only) PDFs are detected; OCR is not available yet.</span></li>
+            <li><strong>PDF</strong> <span className="text-muted">— copy selectable text from your local PDF viewer; PDF parsing and OCR are not included.</span></li>
+            <li><strong>HTML</strong> <span className="text-muted">— page text is extracted locally; scripts and styles are ignored.</span></li>
+            <li><strong>Markdown / CSV / JSON</strong> <span className="text-muted">— parsed as text in your browser.</span></li>
             <li><strong>DOCX</strong> <span className="text-muted">— Word documents. Body text is extracted; macros are ignored and never executed.</span></li>
-            <li><strong>TXT</strong> <span className="text-muted">— UTF-8, UTF-16 or Windows-1252 plain text.</span></li>
+            <li><strong>TXT</strong> <span className="text-muted">— plain text, parsed in the browser.</span></li>
             <li><strong>Pasted text</strong> <span className="text-muted">— 20 words to 150,000 characters.</span></li>
           </ul>
         </div>
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Your privacy</h2>
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            Uploaded files are processed in memory and never saved. Extracted text and results are held in server memory for up
-            to one hour so you can view your report, and are never written to logs. Sentence samples go to Tavily and OpenAlex, and your text to
-            GPTZero or LanguageTool, only when you consent for that analysis. Those providers process it under their own terms.{" "}
+            Text and supported files are processed in this browser and are not uploaded in local mode. Optional remote API
+            deployments may handle data differently; review their privacy terms before enabling them.{" "}
             <Link href="/privacy" className="text-brand underline">
               Read the privacy policy
             </Link>
@@ -114,6 +114,25 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 py-12">
         <SectionHeading title="Specialised checkers" />
         <ToolCards />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="text-xl font-bold">More Free Tools from SortsToolStack</h2>
+        <p className="mt-2 text-sm text-muted">Explore more tools across the SortsToolStack ecosystem.</p>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          {[
+            ["SortsToolStack Hub", "https://sortstoolstack.in"],
+            ["DevTools", "https://devtools.sortstoolstack.in"],
+            ["IMVORA", "https://imvora.sortstoolstack.in"],
+            ["PulseGrid", "https://pulsegrid.sortstoolstack.in"],
+            ["PageOx", "https://pageox.sortstoolstack.in"],
+            ["Numix", "https://numix.sortstoolstack.in"],
+          ].map(([label, href]) => (
+            <a key={href} href={href} target="_blank" rel="noopener" className="text-brand underline break-words">
+              {label}
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="px-4 py-12">

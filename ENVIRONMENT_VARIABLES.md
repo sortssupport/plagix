@@ -41,9 +41,12 @@ Tests: `RUN_LIVE_TESTS=1` enables the opt-in live smoke tests (`backend/tests/te
 
 | Variable | Purpose | Secret |
 |---|---|---|
-| `BACKEND_URL` | Backend base URL for the server-side /api proxy | no (server-only) |
-| `INTERNAL_API_KEY` | Same value as the backend; added by the proxy | **yes** (server-only, never `NEXT_PUBLIC_`) |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL | no |
+| `NEXT_PUBLIC_API_BASE_URL` | Optional compatible remote API. Leave unset for browser-only local analysis. | no |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL; set to `https://plagix.sortstoolstack.in` for production. | no |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact address shown on the site | no |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (public by design) | no |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | Leave empty: ads disabled | no |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional Turnstile site key used with a configured remote API. | no |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID` | Optional AdSense publisher ID. Keep unset to disable ads. | no |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | Legacy alias for the publisher ID. | no |
+| `NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID`, `NEXT_PUBLIC_ADSENSE_SLOT_TOOL` | Optional numeric AdSense slot IDs. Ads render only with a valid ID and slot. | no |
+
+Do not place secrets in `NEXT_PUBLIC_` variables; values are embedded in the static browser bundle.
