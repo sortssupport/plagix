@@ -7,7 +7,7 @@ import { AdSenseScript } from "@/components/AdSlot";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/seo";
 import { THEME_SCRIPT } from "@/components/ThemeToggle";
-import { SITE } from "@/lib/site";
+import { ECOSYSTEM_SITES, INSTAGRAM_URL, SITE } from "@/lib/site";
 
 import "./globals.css";
 
@@ -45,6 +45,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "SORTS ToolStack",
+            url: "https://sortstoolstack.in",
+            sameAs: [...ECOSYSTEM_SITES.map((site) => site.href), INSTAGRAM_URL],
+          }}
+        />
         <JsonLd
           data={{
             "@context": "https://schema.org",

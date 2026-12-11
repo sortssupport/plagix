@@ -84,15 +84,59 @@ test("proxy does not expose webhooks or admin endpoints", async ({ request }) =>
 });
 
 test("SEO: sitemap, robots, metadata and structured data", async ({ page, request }) => {
-  const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const slug of ["plagiarism-checker", "ai-content-detector", "privacy", "faq"]) expect(sitemap).toContain(`/${slug}</loc>`);
-  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /api/");
+  const indexResponse = await request.get("/sitemap-index.xml");
+  expect(indexResponse.ok()).toBe(true);
+  const sitemapIndex = await indexResponse.text();
+  expect(sitemapIndex).toContain("https://plagix.sortstoolstack.in/sitemap-0.xml");
+
+  const sitemapResponse = await request.get("/sitemap-0.xml");
+  expect(sitemapResponse.ok()).toBe(true);
+  const sitemap = await sitemapResponse.text();
+  for (const path of ["/plagiarism-checker", "/ai-content-detector", "/privacy", "/faq", "/disclaimer"]) {
+    expect(sitemap).toContain(`https://plagix.sortstoolstack.in${path}</loc>`);
+  }
+  expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  expect((await request.get("/sitemap.xml")).status()).toBe(404);
+
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Disallow: /api/");
+  expect(robots.match(/^Sitemap: .*$/gm)).toEqual(["Sitemap: https://plagix.sortstoolstack.in/sitemap-index.xml"]);
+  expect(robots).toContain("Sitemap: https://plagix.sortstoolstack.in/sitemap-index.xml");
+
   await page.goto("/plagiarism-checker");
   await expect(page).toHaveTitle(/Plagiarism Checker/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/plagiarism-checker$/);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.some((s) => s.includes("BreadcrumbList"))).toBe(true);
-  expect(ld.some((s) => s.includes("FAQPage"))).toBe(true);
+  const faq = ld.map((s) => JSON.parse(s)).find((schema) => schema["@type"] === "FAQPage");
+  expect(faq?.mainEntity).toHaveLength(4);
+});
+
+test("trust pages have unique metadata, breadcrumbs, and contact details", async ({ page }) => {
+  const routes = ["about", "contact", "privacy", "terms", "disclaimer"];
+  const titles = new Set<string>();
+
+  for (const route of routes) {
+    await page.goto(`/${route}`);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const title = await page.title();
+    expect(title).toBeTruthy();
+    expect(titles.has(title)).toBe(false);
+    titles.add(title);
+    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", "");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://plagix.sortstoolstack.in/${route}`);
+
+    const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value));
+    expect(schemas.some((schema) => schema["@type"] === "BreadcrumbList")).toBe(true);
+    if (route === "about") expect(schemas.some((schema) => schema["@type"] === "AboutPage")).toBe(true);
+    if (route === "contact") {
+      expect(schemas.some((schema) => schema["@type"] === "ContactPage")).toBe(true);
+      await expect(page.locator("main").getByRole("link", { name: "sortssupport@gmail.com" })).toHaveAttribute(
+        "href",
+        "mailto:sortssupport@gmail.com",
+      );
+    }
+  }
 });
 
 test("theme toggle persists dark mode", async ({ page }) => {

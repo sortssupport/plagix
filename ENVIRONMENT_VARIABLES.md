@@ -43,7 +43,6 @@ Tests: `RUN_LIVE_TESTS=1` enables the opt-in live smoke tests (`backend/tests/te
 |---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | Optional compatible remote API. Leave unset for browser-only local analysis. | no |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL; set to `https://plagix.sortstoolstack.in` for production. | no |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact address shown on the site | no |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional Turnstile site key used with a configured remote API. | no |
 | `NEXT_PUBLIC_ADSENSE_CLIENT_ID` | Optional AdSense publisher ID. Keep unset to disable ads. | no |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | Legacy alias for the publisher ID. | no |

@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
   return {
     host: "plagix.sortstoolstack.in",
     rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/admin/", "/_next/"] }],
-    sitemap: absoluteUrl("/sitemap.xml"),
+    sitemap: absoluteUrl("/sitemap-index.xml"),
   };
 }

@@ -3,53 +3,53 @@ import { SITE } from "@/lib/site";
 
 export const metadata = infoMetadata(
   "/privacy",
-  "PLAGIX Privacy Policy: Browser-Based Text Analysis",
-  "Learn how PLAGIX processes text and supported files locally in your browser, what an optional remote API means, and how to contact the site operator.",
+  "Privacy Policy | PLAGIX by SORTS ToolStack",
+  "Read the PLAGIX privacy policy: browser-only text and file processing, optional remote API behavior, local storage, hosting data, advertising, and contact details.",
 );
 
-// Have the policy reviewed by qualified counsel and add operator identity details before launch.
 export default function Page() {
   return (
     <InfoPage path="/privacy" title="Privacy Policy" updated={SITE.contentUpdated}>
-      <h2>Summary</h2>
+      <p>
+        This policy describes the PLAGIX website operated as part of SORTS ToolStack. It applies to visitors using the static
+        site and its browser-based tools. Questions about this policy can be sent to{" "}
+        <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a>.
+      </p>
+      <h2>Text and files you choose to analyze</h2>
+      <p>
+        In the default browser-only configuration, supported files are read and text is analyzed in your browser. PLAGIX does
+        not upload or persist that content. Reset the tool or leave the page to clear the current analysis from application
+        state; browser and operating-system memory management are outside our control.
+      </p>
+      <p>
+        A deployment can be built with a separately configured remote analysis API. In that case, the tool sends the relevant
+        submission to that API and its operator may process or retain it under separate terms. Check that deployment&apos;s
+        privacy information before using it; do not assume browser-only handling when a remote service is enabled.
+      </p>
+      <h2>Website and device information</h2>
+      <p>
+        The hosting provider necessarily receives connection requests and may process technical information such as IP
+        addresses, request headers, and timestamps under its own privacy and retention practices. The browser-only analyzer
+        does not send document text to the website host.
+      </p>
       <ul>
-        <li>Local browser mode does not upload documents or text to PLAGIX.</li>
-        <li>Analysis and supported file extraction happen in the current browser page.</li>
-        <li>A separately configured remote API is optional and may have different data practices.</li>
+        <li>The site stores your light or dark theme preference in your browser&apos;s local storage.</li>
+        <li>PLAGIX does not use advertising or analytics cookies by default.</li>
+        <li>Advertising may be enabled in a deployment by its operator. If Google AdSense is enabled, Google and its partners may use cookies or similar technologies for ad delivery and measurement, subject to applicable consent requirements and Google&apos;s policies.</li>
       </ul>
-
-      <h2>What we process</h2>
+      <h2>Messages you send us</h2>
       <p>
-        <strong>Text and files you submit.</strong> In the default browser-only mode, supported files are read and text is analysed in
-        your browser. PLAGIX does not upload or persist this content. Reset or close the page to clear the current analysis from the
-        application state; browser and operating-system memory handling is outside our control.
+        If you email SORTS ToolStack, we receive the message and any details you choose to include so we can respond and handle
+        your request. Please do not email passwords, private keys, unpublished proprietary manuscripts, personal IDs, or
+        unnecessary personal information.
       </p>
       <p>
-        <strong>Technical data.</strong> The website host may process routine connection data such as IP addresses and request
-        metadata according to its own terms. The local analyzer does not send document text to the website host.
+        You can contact us at <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a> with privacy questions or
+        requests. We will assess and respond to requests as required by applicable law. Hosting and any configured third-party
+        service may have their own records and procedures.
       </p>
-
-      <h2>Optional remote services</h2>
-      <ul>
-        <li>No external analysis service is contacted in the default browser-only mode.</li>
-        <li>If a site operator builds a version with <code>NEXT_PUBLIC_API_BASE_URL</code>, submissions go to that configured API. Review the operator&apos;s privacy policy before using it.</li>
-        <li>Any third-party processing performed by a configured API is governed by that API operator and its providers; this static site does not independently control those services.</li>
-      </ul>
-      <p>
-        The application does not include remote AI detection, internet-wide plagiarism search, Crossref resolution or third-party
-        grammar APIs in local mode.
-      </p>
-
-      <h2>Cookies and storage</h2>
-      <p>
-        We store your light or dark theme choice in your browser&apos;s local storage. We do not set tracking cookies by default.
-        Advertising is disabled unless an operator configures a publisher ID; any applicable consent requirements remain the operator&apos;s responsibility.
-      </p>
-
-      <h2>Your rights</h2>
-      <p>
-        PLAGIX does not receive document text in local mode. For questions about the site or an optional remote API, see the contact page.
-      </p>
+      <h2>Changes to this policy</h2>
+      <p>We may revise this page as the site changes. The date shown above indicates the current published revision.</p>
     </InfoPage>
   );
 }

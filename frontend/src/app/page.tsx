@@ -6,7 +6,7 @@ import { Analyzer } from "@/components/analyzer/Analyzer";
 import { FeatureCard, ICONS, ToolCards } from "@/components/marketing";
 import { Faq } from "@/components/seo";
 import { SectionHeading } from "@/components/ui";
-import { GENERAL_FAQ } from "@/lib/site";
+import { ECOSYSTEM_SITES, GENERAL_FAQ } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -120,16 +120,9 @@ export default function Home() {
         <h2 className="text-xl font-bold">More Free Tools from SortsToolStack</h2>
         <p className="mt-2 text-sm text-muted">Explore more tools across the SortsToolStack ecosystem.</p>
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
-          {[
-            ["SortsToolStack Hub", "https://sortstoolstack.in"],
-            ["DevTools", "https://devtools.sortstoolstack.in"],
-            ["IMVORA", "https://imvora.sortstoolstack.in"],
-            ["PulseGrid", "https://pulsegrid.sortstoolstack.in"],
-            ["PageOx", "https://pageox.sortstoolstack.in"],
-            ["Numix", "https://numix.sortstoolstack.in"],
-          ].map(([label, href]) => (
-            <a key={href} href={href} target="_blank" rel="noopener" className="text-brand underline break-words">
-              {label}
+          {ECOSYSTEM_SITES.map((site) => (
+            <a key={site.href} href={site.href} target="_blank" rel="noopener" className="text-brand underline break-words">
+              {site.name}
             </a>
           ))}
         </div>

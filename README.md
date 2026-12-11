@@ -36,7 +36,7 @@ npm run build
 ## Deploy
 
 - **Cloudflare Pages:** build from `frontend/` using `npm run build`; publish `frontend/out`. Configure `NEXT_PUBLIC_SITE_URL=https://plagix.sortstoolstack.in`.
-- **Security and SEO:** Cloudflare applies `frontend/public/_headers` and serves the exported `robots.txt`, `sitemap.xml`, and `404.html`.
+- **Security and SEO:** Cloudflare applies `frontend/public/_headers` and serves the exported `robots.txt`, `sitemap-index.xml`, `sitemap-0.xml`, and `404.html`.
 - **Ads:** AdSense stays disabled unless both a publisher ID and numeric ad-slot ID are configured. Add the real publisher record to `frontend/public/ads.txt` after approval.
 
 See [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) for what is verified and what is still pending.

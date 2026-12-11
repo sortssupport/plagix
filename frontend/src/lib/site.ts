@@ -6,12 +6,24 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://plagix.sortstoolstack.in").replace(/\/$/, ""),
   description:
     "Compare text with your own references, find repeated passages, and review writing and citation patterns privately in your browser. No web search or AI verdict.",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   // Static date for sitemap lastModified (avoids non-deterministic render-time dates).
-  contentUpdated: "2026-12-09",
+  contentUpdated: "2026-12-11",
 };
 
 export const absoluteUrl = (path: string) => `${SITE.url}${path === "/" ? "" : path}`;
+
+export const ECOSYSTEM_SITES = [
+  { name: "SORTS ToolStack Hub", href: "https://sortstoolstack.in" },
+  { name: "DevTools", href: "https://devtools.sortstoolstack.in" },
+  { name: "IMVORA", href: "https://imvora.sortstoolstack.in" },
+  { name: "PulseGrid", href: "https://pulsegrid.sortstoolstack.in" },
+  { name: "PageOx", href: "https://pageox.sortstoolstack.in" },
+  { name: "NUMIX", href: "https://numix.sortstoolstack.in" },
+  { name: "Plagix", href: "https://plagix.sortstoolstack.in" },
+  { name: "Logiqo", href: "https://logiqo.sortstoolstack.in" },
+];
+
+export const INSTAGRAM_URL = "https://www.instagram.com/sortstoolstack.in/";
 
 export interface FaqItem {
   q: string;

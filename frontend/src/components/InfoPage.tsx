@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 
-import { Breadcrumbs } from "./seo";
+import { Breadcrumbs, JsonLd } from "./seo";
 
 export function infoMetadata(path: string, title: string, description: string): Metadata {
   return {
@@ -19,6 +19,14 @@ export function InfoPage({ path, title, updated, children }: { path: string; tit
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <Breadcrumbs items={[{ name: title, path }]} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          url: absoluteUrl(path),
+        }}
+      />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
       {updated && <p className="mt-2 text-sm text-muted">Last updated: {updated}</p>}
       <div className="prose-plagix mt-6">{children}</div>

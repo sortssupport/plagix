@@ -1,17 +1,8 @@
 import Link from "next/link";
 
-import { INFO_PAGES, TOOL_PAGES } from "@/lib/site";
+import { ECOSYSTEM_SITES, INFO_PAGES, INSTAGRAM_URL, TOOL_PAGES } from "@/lib/site";
 
 import { Logo } from "./Header";
-
-const ECOSYSTEM_LINKS = [
-  { name: "SortsToolStack Hub", href: "https://sortstoolstack.in" },
-  { name: "DevTools", href: "https://devtools.sortstoolstack.in" },
-  { name: "IMVORA", href: "https://imvora.sortstoolstack.in" },
-  { name: "PulseGrid", href: "https://pulsegrid.sortstoolstack.in" },
-  { name: "PageOx", href: "https://pageox.sortstoolstack.in" },
-  { name: "Numix", href: "https://numix.sortstoolstack.in" },
-];
 
 export function Footer() {
   return (
@@ -21,6 +12,9 @@ export function Footer() {
           <Logo />
           <p className="mt-3 max-w-sm text-sm text-muted">
             Private reference comparison, file extraction and writing checks. Results are heuristic signals for human review, never a verdict.
+          </p>
+          <p className="mt-3 text-sm text-muted">
+            Contact: <a className="underline hover:text-text" href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a>
           </p>
         </div>
         <nav aria-label="Tools">
@@ -50,13 +44,22 @@ export function Footer() {
         <nav aria-label="More free tools from SortsToolStack">
           <h2 className="mb-3 text-sm font-semibold">More Free Tools from SortsToolStack</h2>
           <ul className="space-y-2 text-sm text-muted">
-            {ECOSYSTEM_LINKS.map((link) => (
+            {ECOSYSTEM_SITES.map((link) => (
               <li key={link.href}>
                 <a href={link.href} target="_blank" rel="noopener" className="break-words hover:text-text">
                   {link.name}
                 </a>
               </li>
             ))}
+          </ul>
+          <h2 className="mb-3 mt-6 text-sm font-semibold">Social</h2>
+          <ul className="space-y-2 text-sm text-muted">
+            <li>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-text">
+                Instagram
+              </a>
+            </li>
+            <li>YouTube — Coming soon</li>
           </ul>
         </nav>
       </div>
