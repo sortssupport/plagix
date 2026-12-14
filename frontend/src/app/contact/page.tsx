@@ -52,7 +52,7 @@ export default function Page() {
         </p>
         <p>
           If you use a deployment that explicitly connects to a remote analysis API, review that service&apos;s privacy
-          information before sending text. For general details, see our <a href="/privacy">privacy policy</a>.
+          information before sending text. For general details, see our <a href="/privacy/">privacy policy</a>.
         </p>
       </InfoPage>
       <JsonLd
