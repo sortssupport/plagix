@@ -10,7 +10,12 @@ export const SITE = {
   contentUpdated: "2026-12-11",
 };
 
-export const absoluteUrl = (path: string) => `${SITE.url}${path === "/" ? "" : path}`;
+export const absoluteUrl = (path: string) => {
+  if (!path || path === "/") return `${SITE.url}/`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (/\.[a-z0-9]+$/i.test(normalized)) return `${SITE.url}${normalized}`;
+  return `${SITE.url}${normalized.endsWith("/") ? normalized : `${normalized}/`}`;
+};
 
 export const ECOSYSTEM_SITES = [
   { name: "SORTS ToolStack Hub", href: "https://sortstoolstack.in" },
@@ -421,3 +426,76 @@ export const GENERAL_FAQ: FaqItem[] = [
     a: "TXT, Markdown, CSV, JSON, HTML and DOCX files up to 10 MB. PDF files are not decoded; copy their text from a local PDF viewer.",
   },
 ];
+
+const PRACTICAL_GUIDANCE: Record<string, { heading: string; body: string[] }> = {
+  "plagiarism-checker": {
+    heading: "Best practices for reviewing reference overlap",
+    body: [
+      "When comparing a draft against your own source notes or earlier papers, inspect each highlighted passage in context rather than relying on the headline percentage. Direct quotations enclosed in quotation marks and accompanied by an accurate in-text citation are expected to match their source.",
+      "If you spot unquoted phrasing that closely mirrors a reference, rewrite the idea in your own sentence structure and cite the original work. Keeping a clean separation between source notes and your draft prevents accidental patchwriting.",
+    ],
+  },
+  "ai-content-detector": {
+    heading: "Responsible use of writing-pattern signals",
+    body: [
+      "Automated writing-style metrics measure surface features such as sentence-length uniformity, lexical repetition, and structural predictability. Because careful academic prose, technical documentation, and non-native English writing often exhibit similar regularity, these signals frequently misclassify human-authored text.",
+      "Use style feedback as a prompt to vary sentence rhythm, add concrete examples, and verify that every factual claim is backed by a primary source you have personally read.",
+    ],
+  },
+  "duplicate-content-checker": {
+    heading: "Reducing internal repetition across drafts",
+    body: [
+      "Repeated boilerplate, duplicated transitions, and recycled paragraphs weaken long-form articles and landing pages. Comparing sections side by side helps you spot where two chapters or web pages make the same point with nearly identical phrasing.",
+      "Consolidate overlapping explanations into a single canonical section and link or refer back to it concisely. This improves reader clarity and keeps each page focused on a distinct topic.",
+    ],
+  },
+  "essay-checker": {
+    heading: "Pre-submission checklist for essays",
+    body: [
+      "Before submitting an academic essay, verify that every paraphrased argument is genuinely restated in your own words rather than lightly edited with synonym swaps. Check that all block quotes, statistics, and historical claims include page numbers or section references where required by your style guide.",
+      "Read your introduction and conclusion together to confirm that your thesis statement aligns with the evidence presented in the body paragraphs.",
+    ],
+  },
+  "research-paper-checker": {
+    heading: "Maintaining integrity in multi-source manuscripts",
+    body: [
+      "Literature reviews and empirical manuscripts synthesize dozens of prior studies, making inadvertent phrasing overlap more likely. Compare your draft against the abstracts and key passages of the papers you cite to ensure your synthesis remains original.",
+      "Double-check that your methods, results, and bibliography follow a consistent citation format—such as APA, MLA, Chicago, or IEEE—and that every in-text citation appears in your reference list.",
+    ],
+  },
+  "pdf-plagiarism-checker": {
+    heading: "Preparing text copied from PDF documents",
+    body: [
+      "PDFs often contain multi-column layouts, running headers, footers, and hyphenated line breaks that can distort sentence boundaries when copied. After pasting text from your local PDF viewer, skim for broken words or stray page numbers before running a comparison.",
+      "Cleaning up line-break artifacts ensures accurate shingle matching and prevents false-negative misses on split sentences.",
+    ],
+  },
+  "docx-plagiarism-checker": {
+    heading: "Reviewing Word documents before sharing",
+    body: [
+      "DOCX files frequently accumulate tracked changes, comments, and pasted excerpts from collaborative drafts. Extracting the plain text locally lets you inspect the final prose without formatting distractions.",
+      "Verify that any pasted reference material is clearly attributed and that your own commentary is distinct from quoted blocks before exporting or submitting the document.",
+    ],
+  },
+  "grammar-checker": {
+    heading: "Editing for clarity alongside originality",
+    body: [
+      "Clear, concise prose is easier to attribute accurately and less likely to rely on awkward, source-bound phrasing. Look for overly long sentences, passive constructions that obscure who performed an action, and repetitive transitional phrases.",
+      "Pair readability checks with a careful read-aloud pass to catch missing words, agreement errors, and ambiguous pronoun references.",
+    ],
+  },
+  "citation-checker": {
+    heading: "Verifying citation completeness and consistency",
+    body: [
+      "Consistent citations protect your work from accidental misattribution and make it easy for readers to locate your sources. Confirm that every parenthetical or numbered reference in the body text corresponds to a complete entry in the bibliography.",
+      "Check author spellings, publication years, DOIs, and URLs against the original publication, especially when converting between APA, MLA, Chicago, and Harvard styles.",
+    ],
+  },
+};
+
+for (const tool of TOOL_PAGES) {
+  const extra = PRACTICAL_GUIDANCE[tool.slug];
+  if (extra) {
+    tool.sections.push(extra);
+  }
+}
